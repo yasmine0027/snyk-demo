@@ -13,6 +13,9 @@ jobs:
         with:
           node-version: '18'
 
+      - name: Installer les dependances Python
+        run: pip install -r requirements.txt
+
       - name: Installer Snyk CLI
         run: npm install -g snyk
 
@@ -20,4 +23,3 @@ jobs:
         run: snyk test --file=requirements.txt --package-manager=pip
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-
